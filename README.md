@@ -7,48 +7,57 @@ A comprehensive **Nifty 50 intraday options analysis** framework built as a [Cla
 Two-phase analysis system for Nifty options traders:
 
 ### Phase 1: N-1 Day EOD Analysis (Post Market Close)
-- **Technical Analysis** — Price action, support/resistance, chart patterns
-- **Option Chain Analysis** — OI buildup, PCR ratio, max pain levels
-- **FII/DII Data** — Institutional flow analysis (cash + F&O segments)
+- **Technical Analysis** — Price action, support/resistance, chart patterns, EMA alignment
+- **Option Chain Analysis** — OI buildup, PCR ratio, max pain levels, OI migration
+- **FII/DII Data** — Institutional flow analysis (cash + F&O segments, futures premium/discount)
 - **India VIX & IV Environment** — Volatility regime classification
-- **Global Cues** — US markets, SGX Nifty, crude oil, DXY correlation
+- **Macro-Fundamental** — RBI policy, CPI, GDP, credit growth, monsoon impact
+- **Sector & Heavyweight** — Top-10 stock weights, sector rotation, earnings calendar
+- **Global Cues & Intermarket** — US markets, crude oil, DXY, USD/INR, US 10Y, gold
+- **Market Breadth** — A/D ratio, stocks above DMA, delivery percentage
 
 ### Phase 2: Morning Pre-Market (8:45–9:15 AM IST)
 - **Gift Nifty / SGX Nifty** gap analysis
 - **Asian market** sentiment scan
-- **Pre-open OI shifts** and overnight changes
-- **Strategy Selection Engine** — Greeks-based strike selection with actual instrument legs
+- **Overnight global developments** structured assessment
+- **Pre-open session** order imbalance and heavyweight gaps
+- **Bias adjustment** with macro-adjusted overrides
 
 ## Output
 
 | Component | Description |
 |-----------|-------------|
 | **Directional Bias** | Bullish / Bearish / Neutral |
-| **Conviction Level** | High / Medium / Low with reasoning |
-| **Strategy** | Specific multi-leg strategy (not just "BUY CE") |
-| **Instrument Legs** | Actual Nifty strike prices and expiry dates |
-| **Risk Plan** | Stop-loss, position sizing, max loss per trade |
+| **Conviction Level** | High / Moderate / Low / None with reasoning |
+| **Macro Regime** | Expansionary / Goldilocks / Tightening / Stagflationary |
+| **Weighted Scorecard** | 12-factor analysis with conflict resolution |
+| **Key Levels** | Support, resistance, CPR, max pain |
+| **Conflicts & Watchouts** | Cross-layer contradictions flagged explicitly |
+
+This skill provides **analysis only** — directional bias, conviction, and market state. It does not suggest specific trades, strategies, or instruments.
 
 ## Key Features
 
 - **Open Interest (OI) Interpretation** — Long buildup, short buildup, short covering, long unwinding
 - **PCR Analysis** — Put-Call Ratio with contrarian thresholds
-- **Greeks-Based Selection** — Delta, theta, vega, gamma for optimal strike picking
-- **IV Percentile Awareness** — Adjusts strategy based on volatility regime
-- **Intermarket Analysis** — DXY, crude oil, US bond yields, FII flows
-- **Earnings & Event Handling** — IV crush avoidance, event-based positioning
+- **Greeks Awareness** — Delta, theta, vega, gamma impact on premium behavior
+- **IV Percentile Awareness** — Volatility regime classification
+- **Intermarket Analysis** — DXY, crude oil, US bond yields, FII flows, gold
+- **Macro-Fundamental Integration** — RBI policy, inflation, GDP, fiscal data
+- **Earnings & Event Handling** — IV behavior around events, heavyweight impact scoring
 - **Rollover Analysis** — Monthly expiry roll data interpretation
 - **Sector Rotation Impact** — Bank Nifty, IT, Pharma weight effects on Nifty
+- **Market Breadth** — A/D ratio, DMA distribution, delivery percentage
 
 ## Triggers
 
 Ask Claude any of these:
 - "Analyze Nifty for tomorrow"
 - "What's the setup for Nifty?"
-- "Should I buy calls or puts?"
 - "Pre-market analysis"
 - "Option chain analysis for Nifty"
-- "Which options strategy for tomorrow?"
+- "What's the macro outlook for Nifty?"
+- "Interpret this FII/DII data"
 - Or provide raw market data (OI tables, FII/DII numbers, VIX) and ask for interpretation
 
 ## Installation
